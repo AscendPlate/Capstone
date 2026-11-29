@@ -1,13 +1,20 @@
 package com.accenture.capstone.controller;
 
+import com.accenture.capstone.dto.CustomerRes;
+import com.accenture.capstone.dto.auth.SignUpReq;
+import com.accenture.capstone.dto.auth.UpdateReq;
+import com.accenture.capstone.service.CustomerService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.accenture.capstone.entity.Customer;
-import com.accenture.capstone.service.CustomerService;
+import java.security.Principal;
 
 @RestController
-@RequestMapping("/customers")
+@RequestMapping("/api/customers")
 public class CustomerController {
+
     private final CustomerService customerService;
 
     public CustomerController(CustomerService customerService) {
@@ -15,23 +22,37 @@ public class CustomerController {
     }
 
     @PostMapping
-    public Customer createCustomer(@RequestBody Customer customer) {
-        return customerService.createCustomer(customer);
+    public ResponseEntity<CustomerRes> createCustomer(@Valid @RequestBody SignUpReq req) throws Exception {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(CustomerRes.from(customerService.createCustomer(req)));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<CustomerRes> getLoggedInCustomer(Principal principal) {
+        return ResponseEntity.ok(
+                CustomerRes.from(customerService.getCustomerByEmail(principal.getName()))
+        );
     }
 
     @GetMapping("/{id}")
-    public Customer getCustomerById(@PathVariable int id) {
-        return customerService.getCustomerById(id);
+    public ResponseEntity<CustomerRes> getCustomerById(@PathVariable Long id) {
+        return ResponseEntity.ok(
+                CustomerRes.from(customerService.getCustomerById(id))
+        );
     }
 
     @PutMapping("/{id}")
-    public Customer updateCustomer(@PathVariable int id, @RequestBody Customer customer) {
-        customer.setCustomerId(id);
-        return customerService.updateCustomer(customer);
+    public ResponseEntity<CustomerRes> updateCustomer(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateReq request) {
+        return ResponseEntity.ok(
+                CustomerRes.from(customerService.updateCustomer(id, request))
+        );
     }
 
     @DeleteMapping("/{id}")
-    public void deleteCustomer(@PathVariable int id) {
+    public ResponseEntity<Void> deleteCustomer(@PathVariable Long id) {
         customerService.deleteCustomer(id);
+        return ResponseEntity.noContent().build();
     }
 }

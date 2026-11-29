@@ -1,4 +1,4 @@
-package com.accenture.capstone.dto;
+package com.accenture.capstone.dto.auth;
 
 public record AuthRes(
         String token,

@@ -5,13 +5,19 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 import com.accenture.capstone.entity.Customer;
-import com.accenture.capstone.repository.CustomerRepository;
+import com.accenture.capstone.repository.CustomerRepo;
+import com.accenture.capstone.utils.PasswordHasher;
+import com.accenture.capstone.dto.auth.SignUpReq;
+import com.accenture.capstone.dto.auth.UpdateReq;
+
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 
 @Service
 public class CustomerService {
-    private final CustomerRepository customerRepository;
+    private final CustomerRepo customerRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepo customerRepository) {
         this.customerRepository = customerRepository;
     }
 
@@ -19,19 +25,38 @@ public class CustomerService {
         return customerRepository.findAll();
     }
 
-    public Customer createCustomer(Customer customer) {
+    public Customer createCustomer(SignUpReq req) throws Exception {
+        Customer customer = new Customer();
+        customer.setEmail(req.email());
+        customer.setPasswordHash(PasswordHasher.hash(req.password()));
+        customer.setCustomerName(req.fullName());
         return customerRepository.save(customer);
     }
 
-    public Customer getCustomerById(int id) {
+    public Customer getCustomerById(long id) {
         return customerRepository.findById(id).orElse(null);
     }
 
-    public Customer updateCustomer(Customer customer) {
-        return customerRepository.save(customer);
+    public Customer getCustomerByEmail(String email) {
+        return customerRepository.findByEmail(email).orElse(null);
     }
 
-    public void deleteCustomer(int id) {
+    @Transactional
+    public Customer updateCustomer(Long id, UpdateReq request) {
+        Customer existing = customerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Customer not found with id: " + id));
+
+        if (request.email() != null) {
+            existing.setEmail(request.email());
+        }
+        if (request.dateOfBirth() != null) {
+            existing.setDateOfBirth(request.dateOfBirth());
+        }
+
+        return customerRepository.save(existing);
+    }
+
+    public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
     }
 

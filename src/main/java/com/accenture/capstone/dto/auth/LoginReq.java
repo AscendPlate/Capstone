@@ -1,4 +1,4 @@
-package com.accenture.capstone.dto;
+package com.accenture.capstone.dto.auth;
 
 
 import jakarta.validation.constraints.Email;
