@@ -34,7 +34,7 @@ public class AiRecommendationService {
     private final CustomerPolicyRepo policyRepo;
     private final PolicyRecommendationRepo recommendationRepo;
 
-    @Value("${spring.ai.openai.chat.options.model:configured-chat-model}")
+    @Value("${spring.ai.bedrock.converse.chat.options.model:global.anthropic.claude-haiku-4-5-20251001-v1:0}")
     private String configuredModelName;
 
     public AiRecommendationService(

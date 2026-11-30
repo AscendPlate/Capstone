@@ -1,13 +1,14 @@
 BEGIN;
 
 INSERT INTO customers
-(customer_name, date_of_birth, email, phone_number, address)
+(customer_name, date_of_birth, email, phone_number, address, password_hash)
 VALUES
-('Rahul Sharma', '1990-05-15', 'rahul@gmail.com', '9876543210', 'Delhi'),
-('Priya Verma', '1985-08-20', 'priya@gmail.com', '9876543211', 'Noida'),
-('Amit Kumar', '1995-02-10', 'amit@gmail.com', '9876543212', 'Gurgaon'),
-('Neha Singh', '1992-11-25', 'neha@gmail.com', '9876543213', 'Lucknow'),
-('Vikas Mehta', '1988-03-12', 'vikas@gmail.com', '9876543214', 'Jaipur')
+
+('Rahul Sharma', '1990-05-15', 'rahul@gmail.com', '9876543210', 'Delhi', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a'),
+('Priya Verma', '1985-08-20', 'priya@gmail.com', '9876543211', 'Noida', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a'),
+('Amit Kumar', '1995-02-10', 'amit@gmail.com', '9876543212', 'Gurgaon', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a'),
+('Neha Singh', '1992-11-25', 'neha@gmail.com', '9876543213', 'Lucknow', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a'),
+('Vikas Mehta', '1988-03-12', 'vikas@gmail.com', '9876543214', 'Jaipur', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.AQubh4a')
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO insurance_products

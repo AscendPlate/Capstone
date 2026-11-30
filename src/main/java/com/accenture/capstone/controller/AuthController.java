@@ -1,6 +1,5 @@
 package com.accenture.capstone.controller;
 
-import com.accenture.capstone.dto.*; // Your existing DTOs
 import com.accenture.capstone.dto.auth.AuthRes;
 import com.accenture.capstone.dto.auth.LoginReq;
 import com.accenture.capstone.repository.CustomerRepo;
