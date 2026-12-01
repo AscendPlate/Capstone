@@ -3,6 +3,9 @@ package com.accenture.capstone.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -19,13 +22,16 @@ public class CustomerService {
 
     private final CustomerRepo customerRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String commonPassword;
 
     public CustomerService(
             CustomerRepo customerRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            @Value("${app.auth.common-password}") String commonPassword) {
 
         this.customerRepository = customerRepository;
         this.passwordEncoder = passwordEncoder;
+        this.commonPassword = commonPassword;
     }
 
     public List<Customer> getAllCustomer() {
@@ -33,19 +39,21 @@ public class CustomerService {
     }
 
     public Customer createCustomer(SignUpReq req) {
+        if (!commonPassword.equals(req.password())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Use the configured shared password");
+        }
 
         Customer customer = new Customer();
 
         customer.setEmail(req.email());
 
-        // Use BCrypt consistently
         customer.setPasswordHash(
-            passwordEncoder.encode(req.password())
+            passwordEncoder.encode(commonPassword)
         );
 
-        customer.setCustomerName(req.fullName());
+        customer.setCustomerName(req.customerName());
         customer.setDateOfBirth(req.dateOfBirth());
-        customer.setPhoneNumber(req.phone());
+        customer.setPhoneNumber(req.phoneNumber());
 
         return customerRepository.save(customer);
     }
@@ -76,8 +84,16 @@ public class CustomerService {
             existing.setDateOfBirth(request.dateOfBirth());
         }
 
-        if (request.fullName() != null) {
-            existing.setCustomerName(request.fullName());
+        if (request.customerName() != null) {
+            existing.setCustomerName(request.customerName());
+        }
+
+        if (request.phoneNumber() != null) {
+            existing.setPhoneNumber(request.phoneNumber());
+        }
+
+        if (request.address() != null) {
+            existing.setAddress(request.address());
         }
 
         return customerRepository.save(existing);

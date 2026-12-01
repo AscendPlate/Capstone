@@ -3,6 +3,8 @@ package com.accenture.capstone.config;
 import com.accenture.capstone.repository.CustomerRepo;
 import com.accenture.capstone.utils.JwtFilter;
 import org.springframework.context.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.*;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -53,6 +55,21 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public CommandLineRunner synchronizeCustomerPasswords(
+            CustomerRepo repo,
+            PasswordEncoder passwordEncoder,
+            @Value("${app.auth.common-password}") String commonPassword) {
+        return args -> repo.findAll().forEach(customer -> {
+            String storedHash = customer.getPasswordHash();
+            boolean bcryptHash = storedHash != null && (storedHash.startsWith("$2a$") || storedHash.startsWith("$2b$") || storedHash.startsWith("$2y$"));
+            if (!bcryptHash || !passwordEncoder.matches(commonPassword, storedHash)) {
+                customer.setPasswordHash(passwordEncoder.encode(commonPassword));
+                repo.save(customer);
+            }
+        });
     }
 
     @Bean

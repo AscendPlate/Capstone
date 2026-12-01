@@ -11,7 +11,7 @@ public record PolicyRegistrationRes(
         String policyNumber,
         String customerName,
         LocalDate dateOfBirth,
-        String contactInfo,
+        String phoneNumber,
         String policyType,
         String policyName,
         Integer policyTermYears,

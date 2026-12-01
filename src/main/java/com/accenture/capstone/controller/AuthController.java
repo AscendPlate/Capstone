@@ -28,7 +28,7 @@ public class AuthController {
             authManager.authenticate(new UsernamePasswordAuthenticationToken(req.email(), req.password()));
             var customer = repo.findByEmail(req.email()).orElseThrow();
             String token = jwtUtil.generate(customer.getEmail());
-            return ResponseEntity.ok(new AuthRes(token, customer.getCustomerId(), customer.getEmail(), customer.getCustomerName()));
+            return ResponseEntity.ok(new AuthRes(token, customer.getCustomerId(), customer.getCustomerName(), customer.getEmail()));
         } catch (BadCredentialsException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
         }

@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public record SignUpReq(
         @NotBlank @Email String email,
         @NotBlank String password,
-        @NotBlank String fullName,
+        @NotBlank String customerName,
         @NotNull(message = "Date of birth is required") @Past(message = "Date of birth must be in the past") LocalDate dateOfBirth,
-        @NotBlank(message = "Phone number is required") String phone
+        @NotBlank(message = "Phone number is required") String phoneNumber
 ) {}
