@@ -59,7 +59,7 @@ Customer 1 ─── * InsuranceClaim * ─── 1 CustomerPolicy
 
 | Table | Main data and constraints |
 | --- | --- |
-| `customers` | Name, email (unique), date of birth, password hash, phone, optional address, creation timestamp |
+| `customers` | Name, email (unique), date of birth, phone, optional address, creation timestamp |
 | `insurance_products` | Unique product code, name/type, term in years, frequency, premium and coverage (`NUMERIC(15,2)`), entry-age bounds, active flag |
 | `customer_policies` | Unique policy number; customer and product foreign keys; start/maturity dates; term, frequency, premium, coverage, total payable and status. Unique `(customer_id, product_id)` prevents duplicate ownership of a product. |
 | `premium_installments` | Policy foreign key; installment number, due and grace dates, premium, penalty, paid amount and status. Unique `(policy_id, installment_number)`. |
@@ -77,7 +77,7 @@ Recommendation rows directly reference a product and customer; there is no separ
 
 JWT payloads are base64url-encoded, not encrypted; do not put secrets or sensitive personal data in them. The code constructs and parses JWT JSON with string operations, so it assumes the current fixed claim layout.
 
-`SecurityConfig` uses Spring Security's BCrypt encoder. The common password is configured as `app.auth.common-password` (`password123` in this project). Seeded customer hashes are synchronized to that configured password at startup; new signups are stored as BCrypt hashes of the same value. Signup requests must submit that shared password, and login authenticates it against the customer's stored hash. The `PasswordHasher` PBKDF2 helper is not used by this authentication flow.
+The common password is configured as `app.auth.common-password` (`password123` in this project). Signup accepts only that value and stores customer profile fields; login checks the submitted value directly against the configured property after finding the customer by email. No password or hash is stored in the customer table. JWTs are still issued for protected endpoints.
 
 ## Scope notes
 

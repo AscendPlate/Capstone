@@ -26,9 +26,6 @@ public class Customer {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate dateOfBirth;
 
-    @Column(name = "password_hash", length = 255, nullable = false)
-    private String passwordHash;
-
     @Column(name = "email", length = 150, unique = true, nullable = false)
     private String email;
 

@@ -2,7 +2,6 @@
 package com.accenture.capstone.service;
 
 import org.springframework.stereotype.Service;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,16 +20,13 @@ import jakarta.transaction.Transactional;
 public class CustomerService {
 
     private final CustomerRepo customerRepository;
-    private final PasswordEncoder passwordEncoder;
     private final String commonPassword;
 
     public CustomerService(
             CustomerRepo customerRepository,
-            PasswordEncoder passwordEncoder,
             @Value("${app.auth.common-password}") String commonPassword) {
 
         this.customerRepository = customerRepository;
-        this.passwordEncoder = passwordEncoder;
         this.commonPassword = commonPassword;
     }
 
@@ -46,10 +42,6 @@ public class CustomerService {
         Customer customer = new Customer();
 
         customer.setEmail(req.email());
-
-        customer.setPasswordHash(
-            passwordEncoder.encode(commonPassword)
-        );
 
         customer.setCustomerName(req.customerName());
         customer.setDateOfBirth(req.dateOfBirth());
