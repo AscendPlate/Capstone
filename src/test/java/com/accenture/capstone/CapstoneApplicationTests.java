@@ -10,4 +10,19 @@ class CapstoneApplicationTests {
 	void contextLoads() {
 	}
 
+	@Test
+	void rejectFutureDatesOfBirth() {
+		InsuranceTestChecks.rejectFutureDatesOfBirth();
+	}
+
+	@Test
+	void rejectIncorrectLoginPasswords() {
+		InsuranceTestChecks.rejectIncorrectLoginPasswords();
+	}
+
+	@Test
+	void rejectDuplicatePolicyRegistration() {
+		InsuranceTestChecks.rejectDuplicatePolicyRegistration();
+	}
+
 }
